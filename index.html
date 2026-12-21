@@ -3,31 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>databasedtalk · 데이터로 말하는 서비스</title>
-<meta name="description" content="감이 아니라 데이터로 이야기하는 작은 서비스들을 만듭니다.">
+<title>databasedtalk · 감이 아니라 데이터로 말합니다</title>
+<meta name="description" content="재미있는 주제도 측정하고 기준을 세워서 이야기하는 작은 서비스와 글을 만듭니다. 손금 측정 서비스와 데이터·이미지 처리 이야기를 소개합니다.">
+<link rel="canonical" href="https://databasedtalk.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="databasedtalk · 감이 아니라 데이터로 말합니다">
+<meta property="og:description" content="재미있는 주제도 측정하고 기준을 세워서 이야기하는 작은 서비스와 글을 만듭니다. 손금 측정 서비스와 데이터·이미지 처리 이야기를 소개합니다.">
+<meta property="og:url" content="https://databasedtalk.com/">
+<meta property="og:site_name" content="databasedtalk">
 <meta name="google-adsense-account" content="ca-pub-5172329624937186">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5172329624937186" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#ededeb);--mute:light-dark(#5c5c5a,#a3a3a0);--line:light-dark(#d4d4cf,#363634);--acc:#ffe600}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all}
-main{max-width:720px;margin:0 auto;padding:56px 20px}
-.logo{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.logo i{width:10px;height:22px;background:var(--acc)}
-h1{font-size:34px;line-height:1.25;margin:40px 0 12px}p.lead{color:var(--mute);margin:0 0 40px}
-.svc{display:block;border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:inherit}
-.svc small{color:var(--mute);font-weight:500}.svc b{display:block;font-size:20px;margin:4px 0}.svc span{color:var(--mute)}
-footer{max-width:720px;margin:0 auto;padding:24px 20px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-footer a{color:var(--mute)}
-</style>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-<main>
-<div class="logo"><i></i>databasedtalk</div>
+<header class="top"><a class="logo" href="./"><i></i>databasedtalk</a><nav><a href="articles/">글</a><a href="about.html">소개</a><a href="contact.html">문의</a></nav></header>
+<main class="hero">
 <h1>감이 아니라<br>데이터로 말합니다</h1>
-<p class="lead">재미있는 주제도 측정하고 기준을 세워서 이야기하는 작은 서비스들을 만듭니다.</p>
-<a class="svc" href="https://palm.databasedtalk.com/"><small>서비스 01</small><b>손금 측정</b><span>손바닥 사진 한 장으로 선의 길이·곡률·기울기를 재고, 정해진 규칙으로 해석합니다.</span></a>
+<p class="lead">databasedtalk는 재미있는 주제도 측정하고 기준을 세워서 이야기하는 작은 서비스를 만듭니다. 서비스를 만들며 배운 데이터, 이미지 처리, 설계 이야기를 글로 함께 기록합니다.</p>
+
+<h2>서비스</h2>
+<a class="svc" href="https://palm.databasedtalk.com/"><small>서비스 01</small><b>손금 측정</b><span>손바닥 사진 한 장으로 생명선·두뇌선·감정선·운명선의 길이, 곡률, 기울기를 손바닥 폭 기준으로 재고, 번호가 붙은 규칙표로 해석합니다. 같은 손금이면 언제나 같은 결과가 나오고, 사진은 기기 밖으로 나가지 않습니다.</span></a>
+<p>손금 측정은 한국어, 영어, 일본어, 중국어, 스페인어로 제공됩니다. 손금을 처음 보는 분을 위한 <a href="https://palm.databasedtalk.com/guide/">손금 가이드</a>도 함께 읽어 보세요.</p>
+
+<h2>최근 글</h2>
+<ul class="list">
+<li><a href="articles/why-measure-palm.html"><b>재미 콘텐츠도 같은 입력엔 같은 결과가 나와야 한다</b><span>손금 측정을 만들며 세운 첫 번째 원칙, 재현성 이야기</span></a></li>
+<li><a href="articles/normalization.html"><b>크기가 다른 손을 공정하게 비교하는 법: 정규화 이야기</b><span>손바닥 폭으로 나누는 이유와 일상 속 정규화의 예</span></a></li>
+<li><a href="articles/crease-detection.html"><b>사진에서 손금을 찾는 이미지 처리, 쉽게 이해하기</b><span>흐린 사진 두 장을 빼면 주름이 드러나는 원리</span></a></li>
+<li><a href="articles/human-in-the-loop.html"><b>자동 인식이 틀릴 때, 사람이 고치는 단계를 넣은 이유</b><span>완벽한 자동화 대신 고치기 쉬운 화면을 만든 과정</span></a></li>
+<li><a href="articles/rules-vs-ai.html"><b>규칙표 해석과 AI 생성 문장, 무엇이 다를까</b><span>무엇을 말할지는 규칙이, 어떻게 말할지만 AI가</span></a></li>
+<li><a href="articles/on-device-privacy.html"><b>사진을 서버로 보내지 않는 웹앱은 어떻게 만들까</b><span>모든 처리를 브라우저 안에서 끝내는 구조와 그 한계</span></a></li>
+<li><a href="articles/binning.html"><b>'짧음·보통·김'의 기준은 어떻게 정할까</b><span>구간 나누기의 원리와 경계 근처의 함정</span></a></li>
+<li><a href="articles/barnum-effect.html"><b>누구에게나 맞는 말을 경계하기: 바넘 효과와 운세 읽는 법</b><span>운세를 건강하게 즐기기 위한 데이터 리터러시</span></a></li>
+</ul>
+
+<h2>우리가 지키는 원칙</h2>
+<ul>
+<li><b>측정이 먼저, 해석은 그다음.</b> 해석하기 전에 대상을 숫자로 바꾸고, 그 숫자를 공정하게 비교할 수 있는 기준을 세웁니다.</li>
+<li><b>근거를 보여 줍니다.</b> 결과 문장마다 어떤 측정값과 규칙에서 나왔는지 함께 표시합니다.</li>
+<li><b>모으지 않는 것이 가장 안전합니다.</b> 사진 같은 민감한 정보는 서버로 보내지 않고 사용자의 기기 안에서만 처리합니다.</li>
+<li><b>한계를 분명히 적습니다.</b> 손금이나 운세처럼 과학적으로 검증되지 않은 주제는 그 사실을 먼저 밝히고, 수명이나 질병 같은 단정적인 예언은 하지 않습니다.</li>
+</ul>
+<p class="more"><a href="about.html">databasedtalk 소개 더 읽기</a></p>
 </main>
-<footer><a href="https://palm.databasedtalk.com/privacy.html">개인정보처리방침</a> · © databasedtalk</footer>
+<footer><nav><a href="about.html">소개</a><a href="articles/">글 목록</a><a href="contact.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></nav><p>© 2026 databasedtalk · 감이 아니라 데이터로 말합니다</p></footer>
 </body>
 </html>
