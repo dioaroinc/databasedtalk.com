@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진에서 손금을 찾는 이미지 처리, 쉽게 이해하기 | databasedtalk</title>
+<meta name="description" content="흐리게 만든 두 장의 사진을 빼면 주름이 드러납니다. 손금 측정이 사진에서 선을 찾는 원리를 수식 없이 설명합니다.">
+<link rel="canonical" href="https://databasedtalk.com/articles/crease-detection.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="사진에서 손금을 찾는 이미지 처리, 쉽게 이해하기 | databasedtalk">
+<meta property="og:description" content="흐리게 만든 두 장의 사진을 빼면 주름이 드러납니다. 손금 측정이 사진에서 선을 찾는 원리를 수식 없이 설명합니다.">
+<meta property="og:url" content="https://databasedtalk.com/articles/crease-detection.html">
+<meta property="og:site_name" content="databasedtalk">
+<meta name="google-adsense-account" content="ca-pub-5172329624937186">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5172329624937186" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=1">
+</head>
+<body>
+<header class="top"><a class="logo" href="../"><i></i>databasedtalk</a><nav><a href="../articles/">글</a><a href="../about.html">소개</a><a href="../contact.html">문의</a></nav></header>
+<main class="doc">
+<p class="kicker">기술 노트</p>
+<h1>사진에서 손금을 찾는 이미지 처리, 쉽게 이해하기</h1>
+<p class="meta">2026년 12월 21일 · databasedtalk</p>
+<p>사람은 손바닥 사진을 보면 어디가 감정선이고 어디가 생명선인지 금방 알아봅니다. 하지만 컴퓨터에게 사진은 그저 밝기 숫자가 빼곡히 적힌 표일 뿐입니다. 이 숫자들 속에서 "주름"을 찾아내려면 몇 단계의 처리가 필요합니다. 이 글에서는 손금 측정이 사진에서 선을 찾는 과정을 수식 없이 풀어 보겠습니다.</p>
+
+<h2>1단계: 손이 어디에 있는지 찾기</h2>
+<p>가장 먼저 할 일은 사진에서 손 영역을 분리하는 것입니다. 배경에 있는 책상 무늬나 옷의 주름을 손금으로 착각하면 안 되기 때문입니다. 손금 측정은 두 가지 방법을 함께 씁니다.</p>
+<ul>
+<li><b>손 관절 인식 모델</b>: 브라우저에서 동작하는 공개 손 인식 모델(MediaPipe)을 불러와 손목과 손가락 관절의 위치를 찾습니다. 손가락 뿌리의 위치를 알면 손바닥의 범위를 꽤 정확히 정할 수 있습니다.</li>
+<li><b>피부색 영역 분할</b>: 모델을 불러올 수 없는 환경에서는 색을 기준으로 피부처럼 보이는 영역을 골라냅니다. 다만 나무 책상이나 베이지색 벽처럼 피부와 색이 비슷한 배경에서는 실수하기 쉽습니다. 실제로 초기 시험에서 나무 배경을 피부로 읽어 손바닥 위치를 잘못 잡은 일이 있었고, 이후 촬영 안내에 "단색 배경에서 찍기"를 넣었습니다.</li>
+</ul>
+<p>이렇게 찾은 손바닥 영역을 사용자가 세 점(검지 뿌리, 새끼 뿌리, 손목 중앙)으로 확인하면, 그 세 점을 기준으로 손바닥 좌표계가 만들어집니다. 이후의 모든 처리는 이 좌표계 안에서 이루어집니다.</p>
+
+<h2>2단계: 주름을 강조하기</h2>
+<p>손금은 주변보다 살짝 어둡고 가느다란 골짜기처럼 보입니다. 이런 구조를 강조하는 대표적인 방법이 <b>가우시안 차분(DoG, Difference of Gaussians)</b>입니다. 이름은 어렵지만 원리는 간단합니다.</p>
+<ol>
+<li>사진을 <b>살짝</b> 흐리게 만든 버전을 만듭니다. 잡티는 사라지지만 손금 같은 가는 선은 남아 있습니다.</li>
+<li>사진을 <b>많이</b> 흐리게 만든 버전을 만듭니다. 가는 선까지 다 뭉개져서 손바닥의 전체적인 밝기 분포만 남습니다.</li>
+<li>두 버전을 서로 뺍니다. 그러면 전체적인 밝기 차이(그림자, 조명)는 지워지고 "중간 굵기의 어두운 선"만 도드라집니다.</li>
+</ol>
+<p>이 방법이 좋은 이유는 조명에 강하다는 점입니다. 손바닥 한쪽에 그림자가 져 있어도, 많이 흐린 버전에 그림자가 함께 들어 있으므로 빼는 과정에서 상쇄됩니다. 흐리게 만드는 정도는 손바닥 폭에 비례해서 정합니다. 그래야 손이 사진에 크게 찍혔든 작게 찍혔든 같은 굵기의 주름을 찾을 수 있습니다.</p>
+
+<h2>3단계: 주름 지도에서 선 따라가기</h2>
+<p>DoG를 거치면 주름이 강할수록 밝게 표시된 "주름 지도"가 나옵니다. 하지만 이 지도에는 주요 선뿐 아니라 잔주름, 지문 결, 손가락 마디 주름까지 함께 나타납니다. 여기서 감정선, 두뇌선, 생명선을 골라내려면 사전 지식이 필요합니다.</p>
+<p>손금 측정은 각 선이 손바닥 좌표계에서 대략 어느 범위를 지나가는지에 대한 <b>템플릿</b>을 가지고 있습니다. 예를 들어 감정선은 새끼손가락 쪽 손날에서 시작해 손가락 뿌리 아래를 지나간다는 식입니다. 그리고 이 범위 안에서 주름 지도의 밝은 부분을 가장 잘 이어 주는 경로를 찾습니다. 이때 쓰는 방법이 <b>동적 계획법(DP)</b>으로, 한 칸씩 나아가면서 "여기까지 오는 가장 좋은 경로"를 기록해 두었다가 마지막에 전체 경로를 거꾸로 되짚는 방식입니다. 갑자기 크게 꺾이는 경로에는 감점을 주어, 실제 손금처럼 부드럽게 이어지는 선을 고르게 합니다.</p>
+
+<h2>4단계: 고칠 수 있는 곡선으로 바꾸기</h2>
+<p>찾은 경로는 수백 개의 점으로 이루어져 있어서 그대로는 손으로 고치기 어렵습니다. 그래서 선마다 다섯 개의 조절점으로 요약하고, 그 사이를 부드러운 곡선(Catmull-Rom 스플라인)으로 잇습니다. 사용자는 이 조절점을 손가락으로 끌어서 선을 고칠 수 있습니다. 측정은 사용자가 확인한 최종 곡선을 기준으로 합니다.</p>
+
+<h2>자동 인식의 한계</h2>
+<p>이 과정은 생각보다 자주 틀립니다. 손금이 흐린 사람, 잔주름이 많은 사람, 조명이 한쪽에서 강하게 들어온 사진에서는 엉뚱한 주름을 따라가기도 합니다. 운명선처럼 사람마다 있고 없음이 다른 선은 더욱 어렵습니다. 그래서 손금 측정은 자동 인식을 "초안"으로 보고, 사람이 최종 확인하는 단계를 반드시 거치도록 만들었습니다. 그 이유는 <a href="human-in-the-loop.html">다음 글</a>에서 이어 갑니다.</p>
+<div class="box"><p><b>요약</b> 손 영역 찾기 → DoG로 주름 강조 → 템플릿 범위 안에서 동적 계획법으로 경로 찾기 → 조절점 다섯 개짜리 곡선으로 요약. 모든 처리는 사용자의 브라우저 안에서 이루어집니다.</p></div>
+</main>
+<footer><nav><a href="../about.html">소개</a><a href="../articles/">글 목록</a><a href="../contact.html">문의</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></nav><p>© 2026 databasedtalk · 감이 아니라 데이터로 말합니다</p></footer>
+</body>
+</html>

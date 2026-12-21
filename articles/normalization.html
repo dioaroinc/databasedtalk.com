@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크기가 다른 손을 공정하게 비교하는 법: 정규화 이야기 | databasedtalk</title>
+<meta name="description" content="손이 큰 사람은 손금도 길게 나옵니다. 손바닥 폭으로 나누는 정규화가 왜 필요한지, 일상의 다른 예와 함께 쉽게 설명합니다.">
+<link rel="canonical" href="https://databasedtalk.com/articles/normalization.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="크기가 다른 손을 공정하게 비교하는 법: 정규화 이야기 | databasedtalk">
+<meta property="og:description" content="손이 큰 사람은 손금도 길게 나옵니다. 손바닥 폭으로 나누는 정규화가 왜 필요한지, 일상의 다른 예와 함께 쉽게 설명합니다.">
+<meta property="og:url" content="https://databasedtalk.com/articles/normalization.html">
+<meta property="og:site_name" content="databasedtalk">
+<meta name="google-adsense-account" content="ca-pub-5172329624937186">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5172329624937186" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=1">
+</head>
+<body>
+<header class="top"><a class="logo" href="../"><i></i>databasedtalk</a><nav><a href="../articles/">글</a><a href="../about.html">소개</a><a href="../contact.html">문의</a></nav></header>
+<main class="doc">
+<p class="kicker">데이터 기초</p>
+<h1>크기가 다른 손을 공정하게 비교하는 법: 정규화 이야기</h1>
+<p class="meta">2026년 12월 21일 · databasedtalk</p>
+<p>손금에서 생명선이 "길다" 또는 "짧다"고 말할 때, 우리는 무엇과 비교하고 있을까요? 키가 190cm인 농구 선수의 손과 초등학생의 손을 나란히 놓으면 생명선의 절대 길이는 당연히 농구 선수가 깁니다. 그렇다고 농구 선수의 생명선이 "길다"고 해석하는 것은 이상합니다. 손 전체가 크니까 선도 길 뿐입니다.</p>
+<p>이 문제를 해결하는 방법이 정규화(normalization)입니다. 정규화는 크기나 단위가 다른 값을 공정하게 비교할 수 있도록 공통의 기준으로 나누거나 변환하는 작업을 말합니다. 어렵게 들리지만, 우리는 일상에서 이미 정규화를 자주 씁니다.</p>
+
+<h2>일상 속 정규화</h2>
+<ul>
+<li><b>1인당 GDP</b>: 나라 전체의 경제 규모를 인구수로 나눕니다. 인구가 많은 나라가 무조건 잘사는 나라로 보이지 않게 하기 위해서입니다.</li>
+<li><b>연비</b>: 자동차가 달린 거리를 쓴 연료의 양으로 나눕니다. 큰 연료 탱크를 가진 차가 무조건 멀리 가는 것처럼 보이지 않게 합니다.</li>
+<li><b>체질량지수(BMI)</b>: 몸무게를 키의 제곱으로 나눕니다. 키가 큰 사람이 무조건 비만으로 분류되지 않게 하기 위한 장치입니다.</li>
+<li><b>할인율</b>: 깎아 준 금액을 원래 가격으로 나눕니다. 1만 원 할인이라도 2만 원짜리 물건과 100만 원짜리 물건에서는 의미가 전혀 다릅니다.</li>
+</ul>
+<p>공통점은 "비교하고 싶은 값"을 "크기를 대표하는 값"으로 나눈다는 것입니다. 손금도 같습니다. 선의 길이를 손의 크기를 대표하는 값으로 나누면, 손 크기와 상관없이 "이 손에서 이 선이 차지하는 비중"을 비교할 수 있습니다.</p>
+
+<h2>손의 크기를 무엇으로 대표할까</h2>
+<p>손의 크기를 대표하는 값으로는 여러 후보가 있습니다. 손 전체 길이(손목에서 중지 끝까지), 손바닥 넓이, 손바닥 폭 등입니다. 손금 측정은 이 중에서 <b>손바닥 폭</b>을 기준(W)으로 씁니다. 이유는 세 가지입니다.</p>
+<ol>
+<li><b>사진에서 안정적으로 잡힌다.</b> 손가락 길이는 손가락을 얼마나 폈는지, 카메라 각도가 어땠는지에 따라 크게 달라집니다. 반면 검지 뿌리와 새끼손가락 뿌리 사이의 폭은 자세가 조금 바뀌어도 비교적 일정합니다.</li>
+<li><b>사용자가 직접 맞출 수 있다.</b> 손금 측정은 손바닥 위치를 맞출 때 검지 뿌리, 새끼 뿌리, 손목 주름 세 점을 사용합니다. 앞의 두 점 사이의 거리가 곧 손바닥 폭이 되므로, 별도의 측정 없이 기준을 얻을 수 있습니다.</li>
+<li><b>주요 선과 방향이 맞는다.</b> 감정선과 두뇌선은 손바닥을 가로로 지나갑니다. 가로 방향의 기준인 폭으로 나누면 "손바닥을 얼마나 가로질렀는가"라는 직관적인 의미가 생깁니다.</li>
+</ol>
+
+<h2>정규화한 값은 어떻게 읽을까</h2>
+<p>예를 들어 두뇌선의 길이가 손바닥 폭의 0.9배라면, 손바닥을 거의 끝까지 가로지른다는 뜻입니다. 0.6배라면 손바닥의 절반을 조금 넘는 지점에서 끝난다는 뜻입니다. 이 숫자는 손이 크든 작든 같은 의미를 가집니다. 그래서 어른과 아이, 손이 큰 사람과 작은 사람의 손금을 같은 기준으로 비교할 수 있습니다.</p>
+<p>각도와 곡률도 비슷한 원리로 다룹니다. 각도는 원래 크기와 무관한 값이지만, 사진이 기울어져 있으면 엉뚱하게 측정됩니다. 그래서 손바닥 세 점으로 만든 좌표계를 기준으로 각도를 잽니다. 사진을 비스듬히 찍어도 손바닥 기준의 각도는 거의 같게 나옵니다. 곡률(얼마나 휘었는가)도 손바닥 폭으로 나눈 단위로 계산해서 손 크기의 영향을 없앱니다.</p>
+
+<h2>정규화가 해결하지 못하는 것</h2>
+<p>정규화는 만능이 아닙니다. 몇 가지 한계를 함께 알아 두면 좋습니다.</p>
+<ul>
+<li><b>기준값 자체가 틀리면 모든 값이 틀린다.</b> 손바닥 폭을 잘못 잡으면 모든 길이가 한꺼번에 커지거나 작아집니다. 그래서 세 점을 맞추는 단계를 사용자에게 보여 주고 직접 고칠 수 있게 했습니다.</li>
+<li><b>비율이 같아도 모양이 다를 수 있다.</b> 손바닥이 가로로 넓은 사람과 세로로 긴 사람은 같은 폭 비율이라도 선의 인상이 다릅니다. 그래서 손금 측정은 손바닥의 가로세로 비율도 따로 측정해 참고합니다.</li>
+<li><b>정규화는 해석의 정답을 주지 않는다.</b> 정규화는 공정한 비교를 가능하게 할 뿐, 어떤 값이 "좋은" 값인지 알려 주지 않습니다. 구간을 어떻게 나눌지는 또 다른 문제이며, 이 이야기는 <a href="binning.html">'짧음·보통·김'의 기준은 어떻게 정할까</a>에서 다룹니다.</li>
+</ul>
+
+<h2>손금 밖에서도 쓸 수 있는 습관</h2>
+<p>뉴스에서 "A 지역의 범죄 건수가 B 지역보다 두 배 많다"는 기사를 보면, 먼저 두 지역의 인구를 확인해 보세요. "우리 회사 앱 사용자 수가 작년보다 크게 늘었다"는 보고를 들으면, 시장 전체가 얼마나 커졌는지 함께 물어보세요. 절대값만 보고 판단하면 큰 것이 늘 이기는 착시에 빠집니다. 무엇으로 나눠서 비교해야 공정한지 묻는 습관이 데이터로 말하는 첫걸음입니다.</p>
+<div class="box"><p><b>요약</b> 정규화는 크기가 다른 대상을 공정하게 비교하기 위해 공통 기준으로 나누는 작업입니다. 손금 측정은 사진에서 안정적으로 잡히는 손바닥 폭(W)을 기준으로 모든 길이와 곡률을 나눠 비교합니다.</p></div>
+</main>
+<footer><nav><a href="../about.html">소개</a><a href="../articles/">글 목록</a><a href="../contact.html">문의</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></nav><p>© 2026 databasedtalk · 감이 아니라 데이터로 말합니다</p></footer>
+</body>
+</html>
