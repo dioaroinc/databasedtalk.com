@@ -11,11 +11,13 @@
 <meta property="og:description" content="흐리게 만든 두 장의 사진을 빼면 주름이 드러납니다. 손금 측정이 사진에서 선을 찾는 원리를 수식 없이 설명합니다.">
 <meta property="og:url" content="https://databasedtalk.com/articles/crease-detection.html">
 <meta property="og:site_name" content="databasedtalk">
+<meta property="og:image" content="https://databasedtalk.com/img/og.jpg">
 <meta name="google-adsense-account" content="ca-pub-5172329624937186">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5172329624937186" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=1">
+<link rel="stylesheet" href="../style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "사진에서 손금을 찾는 이미지 처리, 쉽게 이해하기", "description": "흐리게 만든 두 장의 사진을 빼면 주름이 드러납니다. 손금 측정이 사진에서 선을 찾는 원리를 수식 없이 설명합니다.", "datePublished": "2026-12-21", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "databasedtalk", "url": "https://databasedtalk.com/about.html"}, "publisher": {"@type": "Organization", "name": "databasedtalk"}, "mainEntityOfPage": "https://databasedtalk.com/articles/crease-detection.html", "inLanguage": "ko"}</script>
 </head>
 <body>
 <header class="top"><a class="logo" href="../"><i></i>databasedtalk</a><nav><a href="../articles/">글</a><a href="../about.html">소개</a><a href="../contact.html">문의</a></nav></header>
@@ -33,6 +35,7 @@
 </ul>
 <p>이렇게 찾은 손바닥 영역을 사용자가 세 점(검지 뿌리, 새끼 뿌리, 손목 중앙)으로 확인하면, 그 세 점을 기준으로 손바닥 좌표계가 만들어집니다. 이후의 모든 처리는 이 좌표계 안에서 이루어집니다.</p>
 
+<figure class="shot"><img src="../img/palm-frame.jpg" width="390" height="844" loading="lazy" alt="손바닥 위치 맞추기 화면. 검지 뿌리, 새끼 뿌리, 손목 중앙 세 점으로 손바닥 좌표계를 만든다."><figcaption>손바닥 위치 맞추기 화면. 검지 뿌리, 새끼 뿌리, 손목 중앙 세 점으로 손바닥 좌표계를 만든다.</figcaption></figure>
 <h2>2단계: 주름을 강조하기</h2>
 <p>손금은 주변보다 살짝 어둡고 가느다란 골짜기처럼 보입니다. 이런 구조를 강조하는 대표적인 방법이 <b>가우시안 차분(DoG, Difference of Gaussians)</b>입니다. 이름은 어렵지만 원리는 간단합니다.</p>
 <ol>
@@ -53,6 +56,6 @@
 <p>이 과정은 생각보다 자주 틀립니다. 손금이 흐린 사람, 잔주름이 많은 사람, 조명이 한쪽에서 강하게 들어온 사진에서는 엉뚱한 주름을 따라가기도 합니다. 운명선처럼 사람마다 있고 없음이 다른 선은 더욱 어렵습니다. 그래서 손금 측정은 자동 인식을 "초안"으로 보고, 사람이 최종 확인하는 단계를 반드시 거치도록 만들었습니다. 그 이유는 <a href="human-in-the-loop.html">다음 글</a>에서 이어 갑니다.</p>
 <div class="box"><p><b>요약</b> 손 영역 찾기 → DoG로 주름 강조 → 템플릿 범위 안에서 동적 계획법으로 경로 찾기 → 조절점 다섯 개짜리 곡선으로 요약. 모든 처리는 사용자의 브라우저 안에서 이루어집니다.</p></div>
 </main>
-<footer><nav><a href="../about.html">소개</a><a href="../articles/">글 목록</a><a href="../contact.html">문의</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></nav><p>© 2026 databasedtalk · 감이 아니라 데이터로 말합니다</p></footer>
+<footer><nav><a href="../about.html">소개</a><a href="../articles/">글 목록</a><a href="../contact.html">문의</a><a href="../changelog.html">업데이트 기록</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></nav><p>© 2026 databasedtalk · 감이 아니라 데이터로 말합니다</p></footer>
 </body>
 </html>
